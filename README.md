@@ -80,3 +80,7 @@ Manually record individual AI recommendations, provider, verification evidence, 
 
 ## v0.7.4 — AI Diagnostic Workbench
 Readable imported summary and finding cards, expandable evidence, session/line navigation for explicit Session N, line N references, review progress, in-progress status, recommendation copy, and targeted follow-up prompts with ±20 lines around cited starting lines. Import requires a prompt prepared in the current session; users must paste the corresponding response. References are AI-supplied and range-checked, not independently verified. Reviews remain memory-only. Existing optional report appendix retained. Custom redaction regex escaping corrected. Syntax and synthetic import/reference tests passed; live browser testing pending.
+
+
+## v0.8.0 — QA baseline
+Run `node --test tests/regression.test.mjs` (Node 22). GitHub Actions runs the suite on pushes and pull requests. Synthetic tests are not real Revit validation. Manual release gates: Edge/Chrome/Firefox load and search; AI copy/import/jump/follow-up; report preview and export; offline reload and snapshot restore/delete; large-file responsiveness; sanitized real journals from 2023–2026 including successful, recovered and failed sessions. Verify rule guidance against issue-specific authoritative documentation before production approval. No paid AI dependencies. Custom literal redaction and journal navigation refresh corrected. CI and live browser results not yet confirmed.
