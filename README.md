@@ -84,3 +84,7 @@ Readable imported summary and finding cards, expandable evidence, session/line n
 
 ## v0.8.0 — QA baseline
 Run `node --test tests/regression.test.mjs` (Node 22). GitHub Actions runs the suite on pushes and pull requests. Synthetic tests are not real Revit validation. Manual release gates: Edge/Chrome/Firefox load and search; AI copy/import/jump/follow-up; report preview and export; offline reload and snapshot restore/delete; large-file responsiveness; sanitized real journals from 2023–2026 including successful, recovered and failed sessions. Verify rule guidance against issue-specific authoritative documentation before production approval. No paid AI dependencies. Custom literal redaction and journal navigation refresh corrected. CI and live browser results not yet confirmed.
+
+
+## Mobile PWA design standard / v0.8.1-mobile-poc
+Approved ten-screen mockup governs mobile layout: navy top bar, white rounded cards, blue primary actions, red/amber diagnostic severity, purple AI icon, five bottom tabs in exact order Home / Analyze / AI / Reports / More. Home uses a 2×2 tile grid and Quick Status. Analyze separates results, findings, journal and detail; AI and reports reuse existing controls; More exposes storage, privacy and installation. Desktop workbench retained above 760 CSS pixels. No simulated device chrome. This is a first functional layout pass, not pixel-perfect: splash, dedicated report cards, native-style installation sheet and detailed finding screens require further refinement. Browser and visual comparison tests pending.
