@@ -64,3 +64,7 @@ Independent project; not affiliated with Autodesk.
 - Best-effort redaction of filenames (session aliases), Windows/UNC paths, emails, GUIDs, IPv4-like strings, URLs and custom literal terms. Not anonymization or secret detection; review manually.
 - Preview and explicit review confirmation before HTML, Markdown or JSON export. HTML can be printed to PDF using browser print. Raw findings export remains explicitly unredacted.
 - Syntax and synthetic redaction smoke test passed; browser/export and actual journal validation pending. Snapshot must be regenerated after changes to underlying investigation. No direct PDF generator or persistence yet.
+
+
+## v0.5.1–0.6.0
+Professional formatted reports with prioritized guidance; executive, technical and escalation profiles. Executive JSON contains profile and report text only. PWA manifest, SVG icon and service worker cache app assets. Explicit opt-in IndexedDB storage saves one unredacted investigation snapshot, replacing the previous snapshot; restore and delete supported. No encryption, automatic saving, named history or update UI. Browser installation, offline operation, storage and report rendering require end-to-end validation. Existing diagnostic rules remain draft.
