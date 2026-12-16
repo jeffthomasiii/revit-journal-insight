@@ -34,3 +34,10 @@ Independent project; not affiliated with Autodesk.
 - Simple negative counters excluded from incident candidates; original diagnostic searches retained.
 - Synthetic smoke test passed for recovered sync, failed save, undetermined exception, zero-error exclusion and add-in reference extraction. JavaScript syntax checked.
 - Limitations: command boundaries and outcomes are heuristic, not causal attribution; add-in references are not an installed inventory; investigation lists display first 500 entries; real journal and browser validation pending. Next: worker processing and large-file rendering.
+
+
+## v0.2.2 — Performance and scalability (initial)
+- Background Web Worker decodes files, parses metadata and lifecycle, and counts diagnostic categories. Stage indicators and cancellation retain the previous journal.
+- Journal rendering bounded to 150 lines per page; search input debounced by 250 ms. Timed-out messages included in potential issue category.
+- Synthetic parser/index benchmark (10k/100k/500k lines): 24/206/1049 ms in development runtime, excluding browser rendering and worker transfer. Not a browser benchmark.
+- Remaining: true virtual scrolling, worker-based interactive search, memory profiling and live browser/cancellation tests. Regex search still runs on main thread; large or pathological patterns may block it.
