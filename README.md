@@ -17,3 +17,11 @@ Heuristic rules are not verified root causes. Counts overlap and can include ben
 4. Optional redaction and report export, offline PWA, opt-in AI interpretation with explicit consent.
 
 Independent project; not affiliated with Autodesk.
+
+## v0.2.0 — Diagnostic workbench
+- Shared diagnostic colors in navigation, timeline and numbered context excerpts.
+- Literal and regex match spans highlighted independently of syntax colors.
+- Best-effort version/build and timestamp extraction; nearest preceding command correlation (not causal attribution).
+- UTF-8, UTF-16 and Windows-1252 decoding; merged context ranges.
+- JavaScript syntax and synthetic parser smoke test passed. Browser rendering and real Revit 2023–2026 journals remain unvalidated.
+- Remaining parser roadmap: operation lifecycle grouping, background workers, virtualized rendering and broader timestamp/header fixtures.
