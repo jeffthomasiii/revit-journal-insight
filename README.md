@@ -68,3 +68,7 @@ Independent project; not affiliated with Autodesk.
 
 ## v0.5.1–0.6.0
 Professional formatted reports with prioritized guidance; executive, technical and escalation profiles. Executive JSON contains profile and report text only. PWA manifest, SVG icon and service worker cache app assets. Explicit opt-in IndexedDB storage saves one unredacted investigation snapshot, replacing the previous snapshot; restore and delete supported. No encryption, automatic saving, named history or update UI. Browser installation, offline operation, storage and report rendering require end-to-end validation. Existing diagnostic rules remain draft.
+
+
+## v0.7.0 — Bring Your Own AI
+Optional provider-independent prompt preparation from a reviewed report snapshot. Select a task, edit and review the exact prompt, then copy or download it and manually paste into an approved AI assistant. External links open provider homepages without transmitting journal content. No API keys, embedded login, automatic response import, or paid backend. Prompt preparation is local; external inference requires provider access. Redaction is incomplete and AI guidance requires verification. Syntax checks passed; browser clipboard, offline and end-to-end tests pending.
