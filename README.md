@@ -76,3 +76,7 @@ Optional provider-independent prompt preparation from a reviewed report snapshot
 
 ## v0.7.1 — AI response and validation workspace
 Manually record individual AI recommendations, provider, verification evidence, investigator conclusions and investigator-assigned status. Reviewed statuses require evidence and conclusion text; this is not automatic verification. Optional redacted appendix in technical/escalation HTML, Markdown and JSON reports; executive reports omit it. Reviews apply to the retained session set at entry time, and are memory-only (not included in IndexedDB snapshots). No API or external transmission. Syntax checks passed; browser and report integration tests pending. Next: v0.8 quality assurance.
+
+
+## v0.7.4 — AI Diagnostic Workbench
+Readable imported summary and finding cards, expandable evidence, session/line navigation for explicit Session N, line N references, review progress, in-progress status, recommendation copy, and targeted follow-up prompts with ±20 lines around cited starting lines. Import requires a prompt prepared in the current session; users must paste the corresponding response. References are AI-supplied and range-checked, not independently verified. Reviews remain memory-only. Existing optional report appendix retained. Custom redaction regex escaping corrected. Syntax and synthetic import/reference tests passed; live browser testing pending.
