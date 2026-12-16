@@ -1,0 +1,659 @@
+{
+  "version": "0.3.0",
+  "rules": [
+    {
+      "id": "RJI-APP-001",
+      "domain": "Application stability",
+      "title": "Access violation",
+      "severity": "critical",
+      "patterns": [
+        "access\\s+violation|0xC0000005"
+      ],
+      "meaning": "Invalid memory access may have occurred.",
+      "causes": [
+        "Native component defect",
+        "incompatible add-in",
+        "system instability"
+      ],
+      "verification": [
+        "Inspect preceding command and faulting module",
+        "compare crash reports"
+      ],
+      "actions": [
+        "Verify Revit updates",
+        "reproduce in a controlled session without nonessential add-ins"
+      ],
+      "precaution": "Preserve journal and crash reports.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-APP-002",
+      "domain": "Application stability",
+      "title": "Unhandled exception",
+      "severity": "critical",
+      "patterns": [
+        "unhandled\\s+exception|fatal\\s+error"
+      ],
+      "meaning": "An exception may have escaped normal handling.",
+      "causes": [
+        "Application defect",
+        "external component failure"
+      ],
+      "verification": [
+        "Inspect stack and subsequent termination evidence"
+      ],
+      "actions": [
+        "Collect reproducible steps",
+        "test current supported updates"
+      ],
+      "precaution": "Do not infer a crash solely from the exception.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-MOD-001",
+      "domain": "Model integrity",
+      "title": "Possible model corruption",
+      "severity": "critical",
+      "patterns": [
+        "model corruption|document corruption|corrupt(?:ed)?\\s+(?:model|document|element)"
+      ],
+      "meaning": "Model integrity may be compromised.",
+      "causes": [
+        "Damaged data",
+        "interrupted writes",
+        "component defect"
+      ],
+      "verification": [
+        "Identify affected model and compare known-good backup"
+      ],
+      "actions": [
+        "Test Audit on a separate copy",
+        "escalate reproducible corruption"
+      ],
+      "precaution": "Never overwrite the only recoverable model.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-MOD-002",
+      "domain": "Model integrity",
+      "title": "Invalid schema",
+      "severity": "warning",
+      "patterns": [
+        "invalid\\s+schema|schema\\s+conflict"
+      ],
+      "meaning": "Extensible storage schema data may be incompatible.",
+      "causes": [
+        "Add-in version conflict",
+        "incompatible schema definition"
+      ],
+      "verification": [
+        "Identify schema GUID and relevant add-in versions"
+      ],
+      "actions": [
+        "Coordinate compatible add-in versions with vendor"
+      ],
+      "precaution": "Avoid deleting schema data without owner approval.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-WS-001",
+      "domain": "Worksharing",
+      "title": "Synchronization failure",
+      "severity": "error",
+      "patterns": [
+        "synchronization\\s+failed|failed\\s+to\\s+synchroniz"
+      ],
+      "meaning": "Synchronization may not have completed.",
+      "causes": [
+        "Connectivity",
+        "central access",
+        "ownership conflict"
+      ],
+      "verification": [
+        "Identify file-based versus cloud model",
+        "check later completion"
+      ],
+      "actions": [
+        "Verify access and connectivity",
+        "coordinate retry with model owner"
+      ],
+      "precaution": "Protect unsynchronized changes; do not discard local data.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-WS-002",
+      "domain": "Worksharing",
+      "title": "Ownership conflict",
+      "severity": "warning",
+      "patterns": [
+        "(?:cannot|unable to)\\s+(?:borrow|relinquish)|owned by another|ownership conflict"
+      ],
+      "meaning": "An element or workset may be unavailable for editing.",
+      "causes": [
+        "Other user ownership",
+        "stale session"
+      ],
+      "verification": [
+        "Identify owner and affected elements"
+      ],
+      "actions": [
+        "Coordinate relinquishment through normal worksharing workflow"
+      ],
+      "precaution": "Avoid forced ownership changes without coordination.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-CLD-001",
+      "domain": "Cloud collaboration",
+      "title": "Cloud model access failure",
+      "severity": "error",
+      "patterns": [
+        "(?:cloud model|BIM\\s*360|Autodesk Docs).{0,100}(?:access denied|failed|unavailable)|(?:failed|unable) to open cloud model"
+      ],
+      "meaning": "Cloud model access may have failed.",
+      "causes": [
+        "Project permissions",
+        "service interruption",
+        "account mismatch"
+      ],
+      "verification": [
+        "Verify project membership, account and service health"
+      ],
+      "actions": [
+        "Test access using the correct account and supported Revit version"
+      ],
+      "precaution": "Do not delete collaboration cache containing unsynchronized work.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-ADD-001",
+      "domain": "Add-ins",
+      "title": "Add-in loading failure",
+      "severity": "error",
+      "patterns": [
+        "(?:add-in|addin|externalapplication|assembly).{0,100}(?:failed|could not load|cannot load)|FileNotFoundException.{0,100}\\.dll"
+      ],
+      "meaning": "An external component may not have loaded.",
+      "causes": [
+        "Missing dependency",
+        "incompatible version",
+        "blocked file"
+      ],
+      "verification": [
+        "Identify assembly and compare supported Revit versions"
+      ],
+      "actions": [
+        "Update or isolate the add-in with IT/vendor approval"
+      ],
+      "precaution": "Preserve original manifests and configuration.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-NET-001",
+      "domain": "Network connectivity",
+      "title": "Request timeout",
+      "severity": "warning",
+      "patterns": [
+        "\\btimeout\\b|timed\\s+out"
+      ],
+      "meaning": "A request may have exceeded its time limit.",
+      "causes": [
+        "Network latency",
+        "service outage",
+        "proxy",
+        "server load"
+      ],
+      "verification": [
+        "Check later retry/completion and compare other users"
+      ],
+      "actions": [
+        "Check service health and network with IT"
+      ],
+      "precaution": "A recovered timeout is not necessarily a failed operation.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-NET-002",
+      "domain": "Network connectivity",
+      "title": "Connection failure",
+      "severity": "error",
+      "patterns": [
+        "connection\\s+failed|host\\s+unreachable|connection\\s+refused"
+      ],
+      "meaning": "A connection may not have been established.",
+      "causes": [
+        "Endpoint unavailable",
+        "DNS",
+        "firewall"
+      ],
+      "verification": [
+        "Identify endpoint and test authorized connectivity"
+      ],
+      "actions": [
+        "Coordinate with IT and service owner"
+      ],
+      "precaution": "Do not disable security controls as a diagnostic shortcut.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-LIC-001",
+      "domain": "Licensing and authentication",
+      "title": "Licensing or sign-in failure",
+      "severity": "error",
+      "patterns": [
+        "(?:licens(?:e|ing)|entitlement|sign.in|authentication).{0,80}(?:failed|expired|denied|error)"
+      ],
+      "meaning": "Authorization may have failed.",
+      "causes": [
+        "Account mismatch",
+        "entitlement",
+        "licensing service"
+      ],
+      "verification": [
+        "Check assigned product and exact sign-in message"
+      ],
+      "actions": [
+        "Use supported Autodesk sign-in and licensing troubleshooting"
+      ],
+      "precaution": "Do not share credentials or tokens.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-MEM-001",
+      "domain": "Memory and performance",
+      "title": "Memory allocation failure",
+      "severity": "critical",
+      "patterns": [
+        "out\\s*of\\s*memory|OutOfMemoryException|failed to allocate memory"
+      ],
+      "meaning": "A memory allocation may have failed.",
+      "causes": [
+        "Resource exhaustion",
+        "large model",
+        "component defect"
+      ],
+      "verification": [
+        "Review RAM and commit usage, model size and reproduction"
+      ],
+      "actions": [
+        "Reduce competing workload",
+        "isolate links or components on a copy"
+      ],
+      "precaution": "Preserve work before restarting.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-FILE-001",
+      "domain": "File management",
+      "title": "Missing file or link",
+      "severity": "warning",
+      "patterns": [
+        "(?:linked file|link|file).{0,60}(?:not found|missing)|FileNotFoundException"
+      ],
+      "meaning": "A required file may be unavailable.",
+      "causes": [
+        "Moved file",
+        "inaccessible path",
+        "missing dependency"
+      ],
+      "verification": [
+        "Identify exact path and file type"
+      ],
+      "actions": [
+        "Restore authorized access or repath links through Revit"
+      ],
+      "precaution": "Do not substitute unrelated files.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-FILE-002",
+      "domain": "File management",
+      "title": "Save failure",
+      "severity": "error",
+      "patterns": [
+        "\\bsave\\s+failed\\b|failed to save"
+      ],
+      "meaning": "A save operation may not have completed.",
+      "causes": [
+        "Storage capacity",
+        "access",
+        "network",
+        "model issue"
+      ],
+      "verification": [
+        "Check destination, free space and later success"
+      ],
+      "actions": [
+        "Preserve work and use an approved recovery workflow"
+      ],
+      "precaution": "Do not overwrite backups or close unsaved work prematurely.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-UPG-001",
+      "domain": "Model upgrades",
+      "title": "Upgrade failure",
+      "severity": "error",
+      "patterns": [
+        "upgrade\\s+failed|failed to upgrade|cannot upgrade"
+      ],
+      "meaning": "A model upgrade may have failed.",
+      "causes": [
+        "Model integrity",
+        "incompatible component",
+        "cloud upgrade constraints"
+      ],
+      "verification": [
+        "Identify source and target versions and affected model"
+      ],
+      "actions": [
+        "Test upgrade on a separate copy or approved cloud workflow"
+      ],
+      "precaution": "Keep original models and backups intact.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-GFX-001",
+      "domain": "Graphics and display",
+      "title": "Graphics device failure",
+      "severity": "error",
+      "patterns": [
+        "DXGI_ERROR_DEVICE_(?:REMOVED|HUNG|RESET)|graphics device.{0,40}(?:failed|lost)"
+      ],
+      "meaning": "Graphics device or driver instability may be involved.",
+      "causes": [
+        "Driver issue",
+        "GPU instability",
+        "graphics configuration"
+      ],
+      "verification": [
+        "Check system event logs and driver version"
+      ],
+      "actions": [
+        "Test supported driver and graphics settings in controlled session"
+      ],
+      "precaution": "Do not assume hardware failure from one message.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-API-001",
+      "domain": "Revit API",
+      "title": "Transaction failure",
+      "severity": "error",
+      "patterns": [
+        "transaction.{0,60}(?:failed|not started|rolled back)|ModificationOutsideTransactionException"
+      ],
+      "meaning": "An API transaction may have failed or been rolled back.",
+      "causes": [
+        "Add-in logic",
+        "invalid model state",
+        "intentional rollback"
+      ],
+      "verification": [
+        "Inspect external command and exception stack"
+      ],
+      "actions": [
+        "Escalate reproducible issue to add-in developer"
+      ],
+      "precaution": "Rollback may be intentional; verify user impact.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    },
+    {
+      "id": "RJI-API-002",
+      "domain": "Revit API",
+      "title": "Invalid object reference",
+      "severity": "warning",
+      "patterns": [
+        "InvalidObjectException|referenced object is not valid"
+      ],
+      "meaning": "An API object reference may no longer be valid.",
+      "causes": [
+        "Deleted element",
+        "stale reference",
+        "document change"
+      ],
+      "verification": [
+        "Identify external command and affected document"
+      ],
+      "actions": [
+        "Ask developer to review object lifetime and validity checks"
+      ],
+      "precaution": "Do not infer model corruption.",
+      "versions": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "validation": "draft — synthetic pattern only",
+      "references": [
+        {
+          "title": "Autodesk Revit Help (general starting point)",
+          "url": "https://help.autodesk.com/view/RVT/2026/ENU/",
+          "status": "general reference; not rule-specific verification"
+        }
+      ]
+    }
+  ]
+}
