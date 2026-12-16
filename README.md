@@ -56,3 +56,11 @@ Independent project; not affiliated with Autodesk.
 - Per-session investigation notes and clickable evidence bookmarks.
 - Synthetic aggregation test and JavaScript syntax check passed. Browser and real-journal tests pending.
 - Limits: sequential file loading, no persistent storage, no synchronized side-by-side raw log panes, no semantic incident deduplication. Rule aggregation runs on the main thread; retained journals increase memory usage. Sample is included until removed. Switch away before removing active session. Next: reporting and privacy.
+
+
+## v0.5.0 — Support reporting and privacy (initial)
+- Local report snapshot for active or all retained sessions, case reference, symptoms, environment, findings, outcomes, recurring matches and draft troubleshooting guidance.
+- Optional notes, add-in references and bookmarked excerpts with configurable context; off by default.
+- Best-effort redaction of filenames (session aliases), Windows/UNC paths, emails, GUIDs, IPv4-like strings, URLs and custom literal terms. Not anonymization or secret detection; review manually.
+- Preview and explicit review confirmation before HTML, Markdown or JSON export. HTML can be printed to PDF using browser print. Raw findings export remains explicitly unredacted.
+- Syntax and synthetic redaction smoke test passed; browser/export and actual journal validation pending. Snapshot must be regenerated after changes to underlying investigation. No direct PDF generator or persistence yet.
