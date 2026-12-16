@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+const html=fs.readFileSync('index.html','utf8'),script=html.split('<script>')[1].split('</script>')[0];
+const source=name=>{const start=script.indexOf('function '+name+'(');assert.ok(start>=0);const end=script.indexOf('\nfunction ',start+1);return script.slice(start,end)};
+const parser=new Function(source('parseJournal')+'\n'+source('decodeJournal')+'\n'+source('analyzeLifecycle')+'\nreturn {parseJournal,decodeJournal,analyzeLifecycle}')();
+const redact=new Function(source('redactText')+'\nreturn redactText')();
+const ai=new Function('caseSessions',fs.readFileSync('ai-review.js','utf8')+'\nreturn {parseAIResponse,aiRefs}')([{id:1,data:{lines:['a','b']}}]);
+test('syntax and referenced DOM IDs',()=>{for(const s of [script,...['ai.js','ai-review.js','local.js','sw.js'].map(p=>fs.readFileSync(p,'utf8'))]){new Function(s);for(const m of s.matchAll(/\$\('([A-Za-z][\w-]*)'\)/g))assert.ok(html.includes('id="'+m[1]+'"'),'Missing ID '+m[1])}});
+test('version headers 2023–2026',()=>{for(const v of [2023,2024,2025,2026])assert.equal(parser.parseJournal(['Autodesk Revit '+v,'Build: 123']).version,String(v))});
+test('recovered sync and failed save',()=>{const l=['Jrn.Command Synchronize','Connection timed out','Synchronization completed','Jrn.Command Save','Save failed'];assert.deepEqual(parser.analyzeLifecycle(l,parser.parseJournal(l)).operations.map(o=>o.outcome),['Recovered','Failed'])});
+test('UTF8 and UTF16',()=>{for(const b of [Buffer.from('hello'),Buffer.concat([Buffer.from([255,254]),Buffer.from('hello','utf16le')])])assert.equal(parser.decodeJournal(b),'hello')});
+test('literal redaction',()=>{assert.equal(redact('A{B} x.y',false,['A{B}','x.y']),'[REDACTED] [REDACTED]');assert.equal(redact('user@example.com',true,[]),'[EMAIL]')});
+test('AI import and reference bounds',()=>{const v=ai.parseAIResponse(JSON.stringify({summary:'test',findings:[{title:'test',evidence:'Session 1, line 2; Session 1, line 9',action:'test',validation:'test'}]}));assert.deepEqual(ai.aiRefs({finding:v.findings[0],sessionIds:[1]}),[{session:1,line:2,id:1}]);assert.throws(()=>ai.parseAIResponse('{}'))});
+test('synthetic 100k line benchmark',()=>{const l=Array.from({length:100000},(_,i)=>i%100===0?'Jrn.Command Save':'routine');const start=performance.now();assert.equal(parser.analyzeLifecycle(l,parser.parseJournal(l)).operations.length,1000);console.log('100k parse ms:',Math.round(performance.now()-start))});
