@@ -48,3 +48,11 @@ Independent project; not affiliated with Autodesk.
 - Searchable rule browser and multiple matching rule cards in line interpretation. Hosted app loads JSON; bundled snapshot supports local/offline use.
 - Synthetic matching tests passed for access violation, sync failure, timeout, graphics failure and negative/routine lines. JavaScript syntax checked.
 - Rules are draft heuristics; Autodesk Help links are general starting points, not rule-specific verified sources. Real journal validation and browser testing remain pending. Update bundled snapshot when editing JSON for offline parity.
+
+
+## v0.4.0 — Advanced investigation (initial)
+- Retain multiple journals in memory, switch active sessions, compare version/build, incident counts and command outcomes.
+- Aggregate diagnostic rule matches across sessions; compare referenced add-in filenames in session order.
+- Per-session investigation notes and clickable evidence bookmarks.
+- Synthetic aggregation test and JavaScript syntax check passed. Browser and real-journal tests pending.
+- Limits: sequential file loading, no persistent storage, no synchronized side-by-side raw log panes, no semantic incident deduplication. Rule aggregation runs on the main thread; retained journals increase memory usage. Sample is included until removed. Switch away before removing active session. Next: reporting and privacy.
