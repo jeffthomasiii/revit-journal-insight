@@ -41,3 +41,10 @@ Independent project; not affiliated with Autodesk.
 - Journal rendering bounded to 150 lines per page; search input debounced by 250 ms. Timed-out messages included in potential issue category.
 - Synthetic parser/index benchmark (10k/100k/500k lines): 24/206/1049 ms in development runtime, excluding browser rendering and worker transfer. Not a browser benchmark.
 - Remaining: true virtual scrolling, worker-based interactive search, memory profiling and live browser/cancellation tests. Regex search still runs on main thread; large or pathological patterns may block it.
+
+
+## v0.3.0 — Diagnostic knowledge base (draft)
+- `knowledge-base/rules.json`: 18 independently editable rules across 12 domains, with stable IDs, severity, patterns, possible causes, verification, actions, precautions, target versions and reference status.
+- Searchable rule browser and multiple matching rule cards in line interpretation. Hosted app loads JSON; bundled snapshot supports local/offline use.
+- Synthetic matching tests passed for access violation, sync failure, timeout, graphics failure and negative/routine lines. JavaScript syntax checked.
+- Rules are draft heuristics; Autodesk Help links are general starting points, not rule-specific verified sources. Real journal validation and browser testing remain pending. Update bundled snapshot when editing JSON for offline parity.
