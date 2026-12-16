@@ -25,3 +25,12 @@ Independent project; not affiliated with Autodesk.
 - UTF-8, UTF-16 and Windows-1252 decoding; merged context ranges.
 - JavaScript syntax and synthetic parser smoke test passed. Browser rendering and real Revit 2023–2026 journals remain unvalidated.
 - Remaining parser roadmap: operation lifecycle grouping, background workers, virtualized rendering and broader timestamp/header fixtures.
+
+
+## v0.2.1 — Advanced journal parsing
+- Session investigation views: incident candidates, command segments, chronological events, add-in references.
+- Explicit outcome evidence for synchronization, save, open and upgrade command segments; recovered, completed, degraded, failed, terminated and undetermined classifications.
+- Clickable investigation entries and color-coded outcome evidence in the interpretation panel.
+- Simple negative counters excluded from incident candidates; original diagnostic searches retained.
+- Synthetic smoke test passed for recovered sync, failed save, undetermined exception, zero-error exclusion and add-in reference extraction. JavaScript syntax checked.
+- Limitations: command boundaries and outcomes are heuristic, not causal attribution; add-in references are not an installed inventory; investigation lists display first 500 entries; real journal and browser validation pending. Next: worker processing and large-file rendering.
