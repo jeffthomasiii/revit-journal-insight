@@ -72,3 +72,7 @@ Professional formatted reports with prioritized guidance; executive, technical a
 
 ## v0.7.0 — Bring Your Own AI
 Optional provider-independent prompt preparation from a reviewed report snapshot. Select a task, edit and review the exact prompt, then copy or download it and manually paste into an approved AI assistant. External links open provider homepages without transmitting journal content. No API keys, embedded login, automatic response import, or paid backend. Prompt preparation is local; external inference requires provider access. Redaction is incomplete and AI guidance requires verification. Syntax checks passed; browser clipboard, offline and end-to-end tests pending.
+
+
+## v0.7.1 — AI response and validation workspace
+Manually record individual AI recommendations, provider, verification evidence, investigator conclusions and investigator-assigned status. Reviewed statuses require evidence and conclusion text; this is not automatic verification. Optional redacted appendix in technical/escalation HTML, Markdown and JSON reports; executive reports omit it. Reviews apply to the retained session set at entry time, and are memory-only (not included in IndexedDB snapshots). No API or external transmission. Syntax checks passed; browser and report integration tests pending. Next: v0.8 quality assurance.
