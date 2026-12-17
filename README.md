@@ -88,3 +88,7 @@ Run `node --test tests/regression.test.mjs` (Node 22). GitHub Actions runs the s
 
 ## Mobile PWA design standard / v0.8.1-mobile-poc
 Approved ten-screen mockup governs mobile layout: navy top bar, white rounded cards, blue primary actions, red/amber diagnostic severity, purple AI icon, five bottom tabs in exact order Home / Analyze / AI / Reports / More. Home uses a 2×2 tile grid and Quick Status. Analyze separates results, findings, journal and detail; AI and reports reuse existing controls; More exposes storage, privacy and installation. Desktop workbench retained above 760 CSS pixels. No simulated device chrome. This is a first functional layout pass, not pixel-perfect: splash, dedicated report cards, native-style installation sheet and detailed finding screens require further refinement. Browser and visual comparison tests pending.
+
+
+## Desktop redesign — v0.8.2 desktop POC
+Approved blue architectural dashboard reference: fixed navy sidebar, seven destinations, welcome/upload area, four diagnostic metrics, prioritized findings, recent sessions and purple AI workbench entry. Dashboard uses loaded non-demo sessions, counts distinct matched rules rather than confirmed incidents, and links to existing evidence. Existing desktop diagnostic controls remain in dedicated destinations; mobile shell unchanged. Architectural illustration is an original simplified SVG approximation. Recent list is loaded sessions, not persistent snapshot history. Settings currently exposes local storage controls. Syntax checked; live browser and visual acceptance pending.
